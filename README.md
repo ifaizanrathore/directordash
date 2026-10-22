@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DirectorDash
 
-## Getting Started
+A lightweight team accountability dashboard for a company's directors. Each director has a daily task target. When a director hits their target, a shared progress bar fills up, and when everyone is on target the team earns the day's win.
 
-First, run the development server:
+**Live demo:** https://directordash.vercel.app
+
+## How it works
+
+1. Each director adds their tasks for the day, optionally with a recurrence (daily, weekdays or weekly).
+2. Completing tasks moves a director toward their daily target (3 by default).
+3. The shared bar runs from 0 to 10. Each director who reaches their target fills an equal share (10 ÷ number of directors).
+4. When the bar reaches 10, the day is recorded as a team win and everyone's streak goes up.
+
+## Features
+
+- Per-director task lists with due dates and quick recurrence presets
+- Shared team progress bar and daily achievement tracking
+- Team status: who's on target and who's lagging
+- Peer nudges (one per person per day) to encourage teammates who are behind
+- A motivational quote when you open the app while behind on your target
+- Quick tools to seed sample tasks or clear today's tasks for demos
+- No backend: everything is saved in the browser's `localStorage`
+
+## Tech stack
+
+- [Next.js 15](https://nextjs.org) (App Router) and React 19
+- [Tailwind CSS v4](https://tailwindcss.com)
+- Deployed on [Vercel](https://vercel.com)
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/app/
+├── page.tsx                         # renders the dashboard
+└── components/
+    ├── DirectorDashWrapper.tsx      # client-only wrapper
+    └── DirectorDash.jsx             # the dashboard: state, tasks, team bar, nudges
+```
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This is a deliberately lean MVP: one component, no backend. Natural next steps would be a database with user accounts and a real recurrence engine.
