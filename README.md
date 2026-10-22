@@ -1,5 +1,7 @@
 # DirectorDash
 
+[![CI](https://github.com/ifaizanrathore/directordash/actions/workflows/ci.yml/badge.svg)](https://github.com/ifaizanrathore/directordash/actions/workflows/ci.yml)
+
 A lightweight team accountability dashboard for a company's directors. Each director has a daily task target. When a director hits their target, a shared progress bar fills up, and when everyone is on target the team earns the day's win.
 
 **Live demo:** https://directordash.vercel.app
@@ -47,3 +49,7 @@ src/app/
 ```
 
 This is a deliberately lean MVP: one component, no backend. Natural next steps would be a database with user accounts and a real recurrence engine.
+
+## License
+
+Released under the [MIT License](LICENSE).
